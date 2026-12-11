@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# experiment outputs
+results-*/
+ctrl-*/
+run-*/
+*.pt
+comparison.md
+
+# compiled C references
+speck
+simon
+speck64
+simon64
+present
+gift64
+*.o
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+
+# OS
+.DS_Store

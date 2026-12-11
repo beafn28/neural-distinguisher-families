@@ -1,0 +1,107 @@
+\documentclass[9pt]{extarticle}
+\usepackage[a4paper,margin=1.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{lmodern}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{empty}
+\titlespacing{\section}{0pt}{4pt}{2pt}
+\titleformat{\section}{\bfseries\large}{}{0pt}{}
+
+\begin{document}
+
+{\LARGE\bfseries Neural distinguishers across cipher design families: ARX, AND-RX and SPN}\\[3pt]
+{\large A reproducible measurement of how round-reduced differential structure varies with cipher design}\\[4pt]
+{\small Beatriz Fresno Naumova \hfill \url{https://github.com/beafn28/neural-distinguisher-families}}
+
+\hrule
+\vspace{4pt}
+
+\begin{multicols}{2}
+
+A neural distinguisher, introduced by Gohr at CRYPTO 2019, is a classifier trained
+to separate two sets of ciphertext pairs: pairs whose plaintexts differ by a fixed
+value $\delta$, and pairs of independent random plaintexts, both encrypted for a
+reduced number of rounds $r$. Accuracy above 50\% means the cipher still leaks
+differential structure at $r$ rounds. The number of rounds the network can separate
+is a measure of how far diffusion has progressed.
+
+I kept that method fixed and varied the design family of the primitive. The study
+covers six ciphers, Speck and Simon (ARX and AND-RX) at 32 and 64 bits, and PRESENT
+and GIFT (SPN) at 64 bits. Each cipher is implemented twice, as a C reference and as
+a vectorized version, and both are checked against the published test vectors before
+any data is generated. For each cipher I measure a small multilayer perceptron (MLP)
+and a per-output-bit Bernoulli baseline, and, at 32-bit block size, the empirical
+differential distribution table (DDT), which is the optimal difference-only
+distinguisher.
+
+\section*{Results}
+
+All six ciphers reach chance accuracy at their full round count, which serves as a
+negative control. The number of distinguishable rounds depends on the family:
+AND-RX (Simon) diffuses slowest, with Simon64/128 still at 99.8\% after 7 of its 44
+rounds, while the ARX and SPN ciphers reach chance by round 6 or 7.
+
+When the MLP and the per-bit baseline are given the same difference bits, the MLP is
+higher by 10 to 21 points in the mid-round range in every family, so it reads
+joint-bit structure that an independent per-bit model does not. At a matched data
+budget, the MLP also exceeds the empirical DDT from four rounds onward (by 26 points
+on Speck and 35 on Simon at five rounds), because the table only recognises output
+differences already seen in training while the network generalises.
+
+\end{multicols}
+
+\vspace{2pt}
+\begin{center}
+\includegraphics[width=0.92\linewidth]{accuracy.png}
+\end{center}
+\vspace{-2pt}
+{\footnotesize Held-out accuracy versus rounds (log axis). Solid: MLP. Dashed:
+per-bit baseline. Dotted: chance. Full-pair features, seed 42, Apple M1.}
+
+\vspace{4pt}
+\begin{multicols}{2}
+
+\section*{Entropy detection of encrypted payloads}
+
+The same setup gives a concrete statement about byte-entropy detection. I encrypt a
+structured payload ($\approx$4.0 bits/byte) in ECB for $r$ rounds of PRESENT and
+measure both the output entropy and whether a linear classifier separates the output
+from true random bytes using only the 256-bin byte histogram. At 1 round the output
+is 6.58 bits/byte and is separated with accuracy 0.73; by 4 rounds the entropy is
+above 7.8 bits/byte and the separation accuracy is 0.51, that is, chance; at full
+rounds it is 0.48. The byte-level fingerprint is present only while diffusion is
+incomplete, so byte-entropy or byte-histogram detection of an encrypted payload
+carries no signal once the cipher is fully diffused.
+
+\section*{Scope}
+
+This is a reproduction and systematization, not a new attack. Neural distinguishers
+for Speck, Simon and PRESENT, cipher-agnostic pipelines such as DBitNet, and the
+analysis of the network against the DDT (Benamira et al., EUROCRYPT 2021) are all
+published. What this project adds is a single verified codebase that runs one
+pipeline across the three families, a controlled comparison against both the per-bit
+and the DDT baselines, and the explicit measurement linking diffusion to
+byte-statistical detectability.
+
+\section*{Code}
+
+The code, the paper and the figures are at:
+
+{\small\url{https://github.com/beafn28/neural-distinguisher-families}}
+
+\vspace{2pt}
+The full sweep runs on a single Apple M1 with \texttt{./run\_all.sh mps} and
+finishes in minutes.
+
+\end{multicols}
+
+\end{document}
