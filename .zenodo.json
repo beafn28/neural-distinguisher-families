@@ -1,0 +1,10 @@
+{
+  "title": "Neural distinguishers across cipher design families: ARX, AND-RX and SPN",
+  "upload_type": "software",
+  "license": "CC-BY-4.0",
+  "version": "v0.1.1",
+  "creators": [
+    { "name": "Fresno Naumova, Beatriz", "orcid": "0009-0002-0518-1712" }
+  ],
+  "keywords": ["neural distinguisher", "differential cryptanalysis", "lightweight block cipher", "ARX", "AND-RX", "SPN", "Speck", "Simon", "PRESENT", "GIFT"]
+}
