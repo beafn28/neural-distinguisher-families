@@ -21,7 +21,7 @@ block sizes: Speck (ARX) and Simon (AND-RX) at 32 and 64 bits, and PRESENT and
 GIFT (SPN) at 64 bits. For each primitive I measure, as a function of the round
 count, how well a per-output-bit Bernoulli baseline and a small multilayer
 perceptron separate chosen-difference ciphertext pairs from an independent-input
-control, on keys unseen in training. Under an equal-information comparison, with
+control, on keys unseen in training and averaged over three random seeds. Under an equal-information comparison, with
 the network restricted to the same output-difference bits as the baseline, the
 network extracts substantial joint-bit structure the linear model misses in every
 family (gains of 10 to 21 points in the mid-round regime), so the higher-order
@@ -317,7 +317,8 @@ statistics.
 
 \section{Limitations}
 
-Each cipher uses one fixed, low-weight input difference, not an
+Several constraints bound the scope of these results and mark where the methodology
+could be pushed further. Each cipher uses one fixed, low-weight input difference, not an
 optimised one; dedicated input differences are known to raise accuracy and to extend
 the number of distinguishable rounds (Lu et al.~\cite{lu}; the DBitNet pipeline of
 Bellini, G\'erault et al.~\cite{dbitnet} automates the search), so the per-cipher

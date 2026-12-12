@@ -1,6 +1,6 @@
 # Neural distinguishers across cipher design families: ARX, AND-RX and SPN
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25094280.svg)](https://doi.org/10.5281/zenodo.25094280)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25094279.svg)](https://doi.org/10.5281/zenodo.25094279)
 
 A reproducible cryptanalysis and machine-learning study. I train a small neural
 network to distinguish round-reduced block ciphers, following Aron Gohr's method
@@ -274,8 +274,8 @@ If you use this code or the accompanying write-up, please cite it via its DOI:
   title     = {Neural distinguishers across cipher design families: {ARX}, {AND-RX} and {SPN}},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25094280},
-  url       = {https://doi.org/10.5281/zenodo.25094280}
+  doi       = {10.5281/zenodo.25094279},
+  url       = {https://doi.org/10.5281/zenodo.25094279}
 }
 ```
 
